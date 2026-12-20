@@ -1,0 +1,51 @@
+:root {
+  /* Google Pay-inspired light Material palette */
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f9;
+  --surface-hover: #e9eef6;
+  --border: #dfe4ec;
+  --border-strong: #c5cdd9;
+
+  --ink: #1f2937;
+  --ink-secondary: #4b5563;
+  --muted: #5f6368;
+
+  /* Primary accent (clean Google Pay blue) */
+  --primary: #1a73e8;
+  --primary-hover: #1557b0;
+  --primary-soft: #e8f0fe;
+  --primary-soft-border: #c2d7fa;
+
+  /* Advisory semantic colors — distinct from fraud/payment error alerts */
+  --good: #137333;
+  --good-soft: #e6f4ea;
+  --good-border: #b7dfc2;
+
+  --caution: #9a5700;
+  --caution-soft: #fef7e0;
+  --caution-border: #f5d892;
+
+  --risk: #b3261e;
+  --risk-soft: #fce8e6;
+  --risk-border: #f2b8b5;
+
+  /* Sample provenance chip */
+  --sample: #4a43b8;
+  --sample-soft: #efedff;
+  --sample-border: #d7d2ff;
+
+  /* Layout & elevation */
+  --rail-width: 248px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 3px rgba(31, 41, 55, 0.06), 0 1px 2px rgba(31, 41, 55, 0.04);
+  --shadow-md: 0 8px 24px rgba(31, 41, 55, 0.08);
+  --focus-ring: 0 0 0 3px rgba(26, 115, 232, 0.35);
+
+  /* System font stack (zero external network fetches) */
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+}

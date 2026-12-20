@@ -1,0 +1,18 @@
+{
+  "name": "MomPay Demo · Mom AI Companion",
+  "short_name": "MomPay Demo",
+  "description": "Local frontend-only payment demo with Mom AI pre-purchase reflection.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f8fc",
+  "theme_color": "#1a73e8",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

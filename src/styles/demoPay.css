@@ -1,0 +1,1103 @@
+/* Pure App Shell — Zero website chrome! */
+.pure-app-viewport {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: #e9edf4;
+}
+
+.pure-app-frame {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  height: 100dvh;
+  background: #ffffff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 44px rgba(17, 24, 39, 0.14);
+}
+
+.pure-app-screens {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.pure-offline-strip {
+  background: var(--caution-soft);
+  color: var(--caution);
+  border-bottom: 1px solid var(--caution-border);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  flex-shrink: 0;
+}
+
+.pure-warning-strip {
+  background: var(--caution-soft);
+  color: #6b3d00;
+  border-bottom: 1px solid var(--caution-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  padding: 6px 12px;
+  flex-shrink: 0;
+}
+
+.pure-consent-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f1f6fe;
+  border: 1px solid #c2d7fa;
+  font-size: 12px;
+}
+.pure-consent-strip strong {
+  display: block;
+  font-size: 13px;
+  color: #1557b0;
+}
+.pure-consent-strip span {
+  font-size: 11px;
+  color: #4b5563;
+}
+.pure-consent-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.pure-strip-btn {
+  width: 100%;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+.pure-strip-btn:hover {
+  background: #e4eeff;
+}
+
+.pure-recent-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 4px;
+  border-top: 1px solid #f0f2f6;
+}
+.pure-recent-row:first-child {
+  border-top: 0;
+}
+
+/* Native-style subviews (History, Settings, Purchase Check) inside pure app */
+.pure-subview {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.pure-subview-bar {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px;
+}
+
+.pure-subview-title {
+  font-size: 15px;
+  color: var(--ink);
+  flex: 1;
+  text-align: center;
+}
+
+.pure-subview-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 32px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+/* Force single-column mobile layout inside the 440px pure app frame */
+.pure-subview-scroll .check-layout,
+.pure-subview-scroll .settings-grid,
+.pure-subview-scroll .form-grid,
+.pure-subview-scroll .filter-bar {
+  grid-template-columns: 1fr;
+}
+
+.pure-subview-scroll .field.full {
+  grid-column: auto;
+}
+
+.pure-subview-scroll .card {
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.pure-subview-scroll .history-top {
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+}
+
+.pure-subview-scroll .history-controls {
+  grid-column: 1 / -1;
+  padding-left: 50px;
+  justify-content: flex-start;
+}
+
+.pure-subview-scroll .history-details {
+  margin-left: 0;
+}
+
+.pure-app-frame .toast {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 76px;
+  text-align: center;
+  border-radius: 14px;
+}
+
+@media (max-width: 520px) {
+  .pure-app-viewport {
+    background: #ffffff;
+  }
+  .pure-app-frame {
+    max-width: none;
+    box-shadow: none;
+  }
+}
+
+/* Studio Showcase Shell (Phone-first landing on desktop + edge-to-edge on mobile) */
+.studio-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.studio-shell.phone-stage {
+  background: radial-gradient(circle at 20% 20%, #e7f0ff 0%, #f5f7fc 48%, #eef2f9 100%);
+}
+
+.studio-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px clamp(14px, 3vw, 32px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.studio-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.studio-brand-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.studio-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.studio-nav-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition: background 140ms ease, color 140ms ease;
+  white-space: nowrap;
+}
+.studio-nav-btn:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+}
+.studio-nav-btn.active {
+  background: #ffffff;
+  color: var(--primary-hover);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(31, 41, 55, 0.08);
+}
+
+.studio-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.studio-stage-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px clamp(14px, 3vw, 28px) 32px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.studio-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px clamp(14px, 3vw, 32px) 48px;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+/* Full 4-screen MomPay Demo Mobile App Experience */
+.gpay-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 396px) minmax(280px, 380px);
+  gap: 28px;
+  align-items: start;
+  justify-content: center;
+}
+
+.gpay-phone {
+  position: relative;
+  width: 100%;
+  max-width: 396px;
+  height: 760px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 9px solid #1c1f26;
+  border-radius: 38px;
+  box-shadow: 0 24px 60px rgba(28, 31, 38, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gpay-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 22px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f2937;
+  background: inherit;
+  flex-shrink: 0;
+}
+
+.gpay-statusbar-home {
+  background: linear-gradient(180deg, #e8f1fd 0%, #f1f6fe 100%);
+}
+
+.gpay-status-notch {
+  width: 90px;
+  height: 18px;
+  border-radius: 12px;
+  background: #1c1f26;
+}
+
+.gpay-status-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #3c4043;
+}
+
+.gpay-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  padding-bottom: 84px;
+}
+
+/* Screen 1: Home */
+.gpay-home-hero {
+  background: linear-gradient(180deg, #f1f6fe 0%, #e4effe 100%);
+  padding: 8px 16px 0;
+  position: relative;
+}
+
+.gpay-home-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gpay-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: #3c4043;
+  display: grid;
+  place-items: center;
+  transition: background 140ms ease;
+}
+.gpay-icon-btn:hover {
+  background: rgba(26, 115, 232, 0.1);
+}
+
+.gpay-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #3c4043;
+}
+
+.gpay-wordmark-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: conic-gradient(#ea4335 0 90deg, #fbbc05 90deg 180deg, #34a853 180deg 270deg, #4285f4 270deg 360deg);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.gpay-demo-pill {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e8f0fe;
+  border: 1px solid #c2d7fa;
+  color: #1557b0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.gpay-avatar-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #d8dce3;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.gpay-hero-art {
+  width: 100%;
+  height: 118px;
+  display: block;
+  margin-top: 2px;
+}
+
+.gpay-home-sheet {
+  background: #ffffff;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  margin-top: -10px;
+  position: relative;
+  z-index: 2;
+  padding: 18px 16px 20px;
+  display: grid;
+  gap: 20px;
+  box-shadow: 0 -4px 16px rgba(31, 41, 55, 0.05);
+}
+
+.gpay-mom-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #f1f6fe;
+  border: 1px solid #d5e5fc;
+  font-size: 11px;
+  color: #1557b0;
+  font-weight: 600;
+}
+
+.gpay-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.gpay-section-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.gpay-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #d2e3fc;
+  background: #f4f8ff;
+  color: #1a73e8;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.gpay-circle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 8px;
+}
+
+.gpay-circle-tile {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: #3c4043;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.gpay-circle-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 130ms ease;
+}
+.gpay-circle-tile:hover .gpay-circle-avatar {
+  transform: translateY(-2px);
+}
+
+.gpay-circle-avatar.biz {
+  font-size: 14px;
+  font-weight: 800;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.gpay-circle-avatar.more {
+  background: #f1f3f4;
+  color: #3c4043;
+  box-shadow: none;
+  border: 1px solid #e0e3e7;
+}
+
+.gpay-circle-label {
+  max-width: 72px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gpay-fab {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 0;
+  background: #1a73e8;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(26, 115, 232, 0.42);
+  white-space: nowrap;
+  transition: background 140ms ease, transform 140ms ease;
+}
+.gpay-fab:hover {
+  background: #1557b0;
+  transform: translateX(-50%) translateY(-1px);
+}
+
+/* Screen 2: Profile */
+.gpay-sub-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.gpay-profile-hero {
+  background: linear-gradient(180deg, #ffffff 0%, #e8f1fd 100%);
+  padding: 10px 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.gpay-profile-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.gpay-profile-meta {
+  font-size: 12px;
+  color: #5f6368;
+  margin-top: 2px;
+}
+
+.gpay-reward-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.gpay-profile-avatar-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #dce1e8;
+  color: #1f2937;
+  font-size: 26px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.gpay-profile-card {
+  margin: -10px 14px 14px;
+  background: #ffffff;
+  border: 1px solid #e5e8ef;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 4px 14px rgba(31, 41, 55, 0.06);
+  position: relative;
+  z-index: 2;
+}
+
+.gpay-payment-methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.gpay-method-tile {
+  border: 1px solid #e5e8ef;
+  border-radius: 12px;
+  background: #f9fbff;
+  padding: 12px 10px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 12px;
+  color: #1f2937;
+}
+
+.gpay-method-tile small {
+  font-size: 10px;
+  color: #5f6368;
+}
+
+.gpay-menu-list {
+  display: grid;
+  padding: 4px 14px;
+}
+
+.gpay-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  padding: 13px 6px;
+  border-top: 1px solid #f0f2f6;
+  text-align: left;
+  width: 100%;
+  color: #1f2937;
+  font-size: 14px;
+}
+.gpay-menu-row:first-child {
+  border-top: 0;
+}
+.gpay-menu-row:hover {
+  background: #f6f8fc;
+  border-radius: 10px;
+}
+
+.gpay-menu-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gpay-menu-sub {
+  display: block;
+  font-size: 11px;
+  color: #5f6368;
+}
+
+/* Screens 3 & 4: New Payment & Businesses */
+.gpay-search-input {
+  flex: 1;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1px solid #dadce0;
+  background: #f1f3f4;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: #1f2937;
+}
+.gpay-search-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+.gpay-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #e5e8ef;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.gpay-tab {
+  border: 0;
+  background: transparent;
+  padding: 11px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5f6368;
+  position: relative;
+}
+.gpay-tab.active {
+  color: #1a73e8;
+}
+.gpay-tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #1a73e8;
+}
+
+.gpay-action-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gpay-action-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 10px;
+  border-radius: 12px;
+  border: 1px solid #e0e3e7;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f2937;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.gpay-action-card:hover {
+  background: #f4f8ff;
+  border-color: #c2d7fa;
+}
+
+.gpay-transfer-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.gpay-transfer-btn {
+  border: 0;
+  background: transparent;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #3c4043;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.gpay-transfer-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #f1f6fe;
+  border: 1px solid #d7e6fd;
+  color: #1a73e8;
+  display: grid;
+  place-items: center;
+}
+
+.gpay-contact-list {
+  display: grid;
+  gap: 2px;
+}
+
+.gpay-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  padding: 9px 4px;
+  border-radius: 12px;
+  text-align: left;
+  width: 100%;
+}
+.gpay-contact-row:hover {
+  background: #f4f6fa;
+}
+
+.gpay-contact-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.gpay-contact-info strong {
+  display: block;
+  font-size: 13px;
+  color: #1f2937;
+}
+.gpay-contact-info span {
+  display: block;
+  font-size: 11px;
+  color: #5f6368;
+}
+
+/* Screen 4: Businesses cards */
+.gpay-trending-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.gpay-trending-card {
+  flex: 0 0 236px;
+  border-radius: 16px;
+  padding: 14px;
+  color: #fff;
+  display: grid;
+  gap: 8px;
+  border: 0;
+  text-align: left;
+}
+.gpay-trending-card h4 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.gpay-trending-card p {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.gpay-pill-cta {
+  justify-self: start;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.gpay-travel-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f4f7fc;
+  border: 1px solid #e1e8f5;
+}
+
+.gpay-offer-banner {
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: left;
+  color: #fff;
+  display: grid;
+  gap: 6px;
+}
+.gpay-offer-banner.food {
+  background: linear-gradient(135deg, #b83227 0%, #e07a16 100%);
+}
+.gpay-offer-banner.essentials {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+}
+.gpay-offer-banner h4 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.gpay-offer-banner p {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.92;
+}
+
+/* Amount Composer, QR Demo, Mom Check Sheet & Outcomes */
+.gpay-pad {
+  padding: 14px 16px 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.gpay-hero-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-bottom: 16px;
+}
+
+.gpay-hero-camera-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: -12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #c2d7fa;
+  background: #ffffff;
+  color: #1557b0;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.16);
+  transition: transform 140ms ease, background 140ms ease;
+}
+.gpay-hero-camera-btn:hover {
+  background: #f4f8ff;
+  transform: translateY(-1px);
+}
+
+.gpay-qr-viewfinder {
+  height: 290px;
+  border-radius: 22px;
+  background: #0f172a;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  color: #f8fafc;
+  text-align: center;
+}
+
+.gpay-qr-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.gpay-qr-video.visible {
+  opacity: 1;
+}
+
+.gpay-qr-overlay {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.gpay-qr-box {
+  width: 170px;
+  height: 170px;
+  border: 3px solid #60a5fa;
+  border-radius: 22px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.42);
+}
+
+.gpay-scan-line {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: #60a5fa;
+  box-shadow: 0 0 10px #60a5fa;
+  animation: gpayScanMove 2.2s ease-in-out infinite;
+}
+
+@keyframes gpayScanMove {
+  0%, 100% { top: 14px; }
+  50% { top: calc(100% - 16px); }
+}
+
+.gpay-qr-status {
+  font-size: 12px;
+  font-weight: 500;
+  color: #e2e8f0;
+  max-width: 240px;
+  background: rgba(15, 23, 42, 0.72);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.gpay-pay-recipient {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 4px;
+  padding-top: 10px;
+}
+
+/* Mobile full-screen native app feel! */
+@media (max-width: 960px) {
+  .gpay-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .studio-topbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .studio-status {
+    display: none;
+  }
+  .studio-nav {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .studio-nav-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .studio-stage-main {
+    padding: 0;
+  }
+  .gpay-layout {
+    gap: 14px;
+  }
+  .gpay-layout > aside {
+    padding: 0 12px 24px;
+  }
+  .gpay-phone {
+    max-width: none;
+    height: auto;
+    min-height: calc(100vh - 108px);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .gpay-statusbar {
+    display: none;
+  }
+  .gpay-scroll {
+    overflow: visible;
+    padding-bottom: 84px;
+  }
+  .gpay-fab {
+    position: sticky;
+    bottom: 20px;
+    margin: 0 auto 14px;
+    transform: none;
+    display: inline-flex;
+    justify-self: center;
+  }
+  .gpay-fab:hover {
+    transform: translateY(-1px);
+  }
+}
